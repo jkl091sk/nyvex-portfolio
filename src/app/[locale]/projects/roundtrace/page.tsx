@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {Download} from 'lucide-react';
 import {notFound} from 'next/navigation';
 import {isLocale} from '@/lib/content';
+import {roundTraceDownload, roundTraceVersion} from '@/lib/roundtrace';
 import {seoMetadata} from '@/lib/seo';
 
 type Props = {params: Promise<{locale:string}>};
@@ -20,25 +21,54 @@ export default async function RoundTracePage({params}:Props) {
     <header className="rt-hero">
       <div><p className="eyebrow">NYVEX · Chrome / Brave · Windows</p><h1>RoundTrace</h1>
       <p>{ua?'Переглядай матчі FACEIT за днями. Побач результат сесії у W-L та Elo або вибери карту, щоб перевірити свій вінрейт.':'See your FACEIT matches grouped by day. Check your session’s W-L record and Elo change, or pick a map to see your win rate.'}</p>
-      <a className="button button--light" download href="/roundtrace/RoundTrace-0.3.1.zip"><Download size={18}/>{ua?'Завантажити ZIP':'Download ZIP'} · 0.3.1</a>
+      <a className="button button--light" download href={roundTraceDownload}><Download size={18} aria-hidden="true"/>{ua?'Завантажити ZIP':'Download ZIP'} · {roundTraceVersion}</a>
       </div><img className="rt-mark" src="/roundtrace/logo.svg" width="160" height="160" alt=""/>
     </header>
-    <section><h2>{ua?'Для чого потрібен RoundTrace':'What is RoundTrace for?'}</h2>
-    <p>{ua?'Після кількох ігор легко забути, скільки Elo принесла сесія. RoundTrace збирає матчі одного дня в групу прямо в історії FACEIT. Наприклад, перемога на +37 Elo та поразка на −25 Elo дадуть підсумок 1W-1L · +12 Elo. Натисни на дату, щоб згорнути або розгорнути цей день.':'After a few games it can be hard to tell how much Elo you gained that session. RoundTrace groups each day’s matches in your FACEIT history. For example, a +37 Elo win and a −25 Elo loss give you a daily total of 1W-1L · +12 Elo. Click the date to collapse or expand that day.'}</p></section>
-    <section><h2>{ua?'Як він працює':'How it works'}</h2><ol>
-    <li>{ua?'Відкрий історію матчів CS2 на FACEIT. Розширення читає завантажені рядки й рахує перемоги, поразки та зміну рейтингу. Якщо Elo якогось матчу відсутнє, замість суми з’явиться риска.':'Open CS2 match history on FACEIT. The extension reads the loaded rows and totals wins, losses and rating changes. If a match is missing its Elo change, the total shows a dash.'}</li>
-    <li>{ua?'Натисни R → History. Вибери, наприклад, Mirage: у таблиці залишаться матчі на цій карті, а у зведенні з’явиться їхній вінрейт. Підвантаж попередні матчі на FACEIT, щоб врахувати їх у розрахунку.':'Click R → History. Select Mirage, for example, to show those matches in the table and see their win rate in the panel. Load older matches on FACEIT to include them in the calculation.'}</li>
-    <li>{ua?'Перед грою відкрий R → Menu. Тут можна окремо ввімкнути автоприйняття матчу чи запрошення в групу. Коли розширення розпізнає відповідний діалог FACEIT, воно натисне кнопку прийняття. Обидва перемикачі спочатку вимкнені.':'Before queuing, open R → Menu. Auto-accept for matches and party invites can be enabled separately. When RoundTrace recognises a matching FACEIT dialog, it presses the accept button. Both options start off.'}</li>
-    </ol></section>
-    <section><h2>{ua?'Як встановити':'How to install'}</h2><ol>
-      <li>{ua?'Завантаж ZIP та розпакуй його в окрему папку RoundTrace. Залиш її на комп’ютері.':'Download the ZIP and extract it into a dedicated RoundTrace folder. Keep this folder on your computer.'}</li>
-      <li>{ua?'Уведи в адресному рядку':'Type'} <code>chrome://extensions</code> {ua?'для Chrome або':'in Chrome or'} <code>brave://extensions</code> {ua?'для Brave. Увімкни режим розробника (Developer mode).':'in Brave. Turn on Developer mode.'}</li>
-      <li>{ua?'Натисни «Завантажити розпаковане розширення» (Load unpacked) і вибери папку з файлом manifest.json.':'Click “Load unpacked” and choose the folder containing manifest.json.'}</li>
-      <li>{ua?'Онови сторінку FACEIT і натисни пісочну R у правому нижньому куті.':'Reload FACEIT and click the sand-coloured R in the bottom-right corner.'}</li>
-    </ol></section>
-    <section><h2>{ua?'Мова та оновлення':'Language and updates'}</h2>
-    <p>{ua?'Версія 0.3.1 додає англійську мову. Щоб перемкнути інтерфейс, відкрий Appearance → Language або «Вид → Язык». Доступні English та Русский.':'Version 0.3.1 adds English. Open Appearance → Language (Вид → Язык in Russian) to switch between English and Russian.'}</p>
-    <p>{ua?'Оновлення встановлюються вручну. Розпакуй новий ZIP поверх файлів у тій самій папці, натисни ↻ біля RoundTrace на сторінці розширень і онови FACEIT.':'Updates are manual. Extract the new ZIP over the files in the same folder, click ↻ on the RoundTrace card on your extensions page, then reload FACEIT.'}</p></section>
+    <section id="install">
+      <h2>{ua ? 'Як встановити RoundTrace' : 'Install RoundTrace'}</h2>
+      <ol>
+        <li>
+          <a className="rt-inline-link" href={roundTraceDownload} download>
+            {ua ? 'Завантаж ZIP-архів' : 'Download the ZIP'}
+          </a>
+          {ua ? ' і розпакуй його в окрему папку RoundTrace. Збережи цю папку після встановлення.' : ' and extract it into a dedicated RoundTrace folder. Keep that folder after installation.'}
+        </li>
+        <li>
+          {ua ? 'Відкрий сторінку розширень. У Chrome введи ' : 'Open the extensions page. In Chrome, enter '}
+          <code>chrome://extensions</code>
+          {ua ? ', а в Brave — ' : '. In Brave, enter '}
+          <code>brave://extensions</code>
+          {ua ? '. Увімкни режим розробника (Developer mode).' : '. Turn on Developer mode.'}
+        </li>
+        <li>{ua ? 'Натисни «Завантажити розпаковане розширення» (Load unpacked) і вибери розпаковану папку, у якій лежить manifest.json.' : 'Choose Load unpacked and select the extracted folder containing manifest.json.'}</li>
+        <li>{ua ? 'Відкрий або онови FACEIT. Натисни пісочну кнопку R у правому нижньому куті, щоб відкрити RoundTrace.' : 'Open or reload FACEIT. Select the sand-colored R in the bottom-right corner to open RoundTrace.'}</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>{ua ? 'Переглядай статистику матчів' : 'Review your match stats'}</h2>
+      <ol>
+        <li>{ua ? 'Відкрий історію матчів CS2 на FACEIT. RoundTrace згрупує завантажені матчі за датою та підсумує перемоги, поразки й зміну Elo за день. Якщо для одного з матчів Elo недоступне, замість суми буде риска.' : 'Open your CS2 match history on FACEIT. RoundTrace groups loaded matches by date and summarizes wins, losses, and Elo change for each day. If a match is missing its Elo change, the daily total shows a dash.'}</li>
+        <li>{ua ? 'Натисни дату, щоб згорнути або розгорнути матчі за цей день.' : 'Select a date to collapse or expand that day’s matches.'}</li>
+        <li>{ua ? 'Відкрий R → History і вибери карту, наприклад Mirage. RoundTrace покаже матчі на цій карті та їхній вінрейт. Щоб врахувати попередні матчі, спершу підвантаж їх на FACEIT.' : 'Open R → History and choose a map, such as Mirage. RoundTrace shows the matches on that map and their win rate. Load older matches on FACEIT to include them in the calculation.'}</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>{ua ? 'Налаштуй розширення' : 'Configure the extension'}</h2>
+      <p>{ua ? 'У R → Menu можна окремо ввімкнути автоприйняття матчів і запрошень у групу. Обидва параметри початково вимкнені. Після ввімкнення RoundTrace прийматиме відповідні діалоги FACEIT, які розпізнає.' : 'Open R → Menu to enable Auto-accept matches or Auto-accept party invites. Both settings are off by default. Once enabled, RoundTrace accepts the matching FACEIT prompts it recognizes.'}</p>
+      <p>{ua ? 'Щоб змінити мову, відкрий R → Appearance → Language (у російському інтерфейсі — «Вид → Язык») і вибери English або Русский.' : 'To change the interface language, open R → Appearance → Language (Вид → Язык in Russian) and choose English or Русский.'}</p>
+    </section>
+
+    <section>
+      <h2>{ua ? 'Як оновити RoundTrace' : 'Update RoundTrace'}</h2>
+      <ol>
+        <li>{ua ? 'Завантаж новий ZIP і розпакуй його в ту саму папку RoundTrace, замінивши старі файли.' : 'Download the new ZIP and extract it into the existing RoundTrace folder, replacing the old files.'}</li>
+        <li>{ua ? 'На сторінці розширень Chrome або Brave знайди RoundTrace й натисни кнопку перезавантаження.' : 'On the Chrome or Brave extensions page, find RoundTrace and select its reload button.'}</li>
+        <li>{ua ? 'Онови відкриту вкладку FACEIT.' : 'Refresh your open FACEIT tab.'}</li>
+      </ol>
+    </section>
+
     <section id="privacy"><h2>{ua?'Конфіденційність RoundTrace':'RoundTrace privacy'}</h2>
     <p>{ua?'RoundTrace від NYVEX працює на faceit.com і www.faceit.com. Розширення визначає тип відкритої сторінки FACEIT та обробляє в пам’яті вкладки видимі дати матчів, рахунки, карти, бойову статистику й Elo для показу зведень і прогресу рівня.':'RoundTrace by NYVEX runs on faceit.com and www.faceit.com. It uses the current FACEIT page to decide which features apply and processes displayed match dates, scores, maps, combat stats and Elo in tab memory to show summaries and level progress.'}</p>
     <p>{ua?'Мова, розмір панелі, перемикачі та пріоритети вето карт і серверів зберігаються локально у браузері. Налаштування можна змінити у панелі RoundTrace. Видалення розширення очищає їх. NYVEX не отримує ці дані.':'Language, panel size, feature switches and map and server veto priorities are stored locally in the browser. You can change them in the RoundTrace panel. Removing the extension clears them. NYVEX does not receive these data.'}</p>
