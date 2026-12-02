@@ -7,7 +7,7 @@ import ProjectVisual from '@/components/project-visual';
 import SectionCta from '@/components/section-cta';
 import ContactForm from '@/components/contact-form';
 import TechnologyExplorer from '@/components/technology-explorer';
-import {roundTraceDownload} from '@/lib/roundtrace';
+import {roundTraceDownload, roundTraceStore} from '@/lib/roundtrace';
 import {copy,PROJECTS,EMAIL,UPWORK,type Locale} from '@/lib/content';
 
 const eyebrow = (number:string,title:string) => <div className="eyebrow"><span className="eyebrow__number">{number}</span><span>{title}</span><span className="eyebrow__line"/></div>;
@@ -55,7 +55,11 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
      <h3 id="roundtrace-card-title">RoundTrace</h3>
      <p className="rt-project-card__description">{ua ? 'Історія матчів FACEIT за днями, зміни Elo та вінрейт за картами.' : 'FACEIT match history by day, Elo changes, and win rates by map.'}</p>
      <div className="rt-project-card__actions">
-      <a className="button button--light" href={roundTraceDownload} download>
+      <a className="button button--light" href={roundTraceStore}>
+       {ua ? 'Додати в Chrome' : 'Add to Chrome'}
+       <ArrowUpRight size={17} aria-hidden="true"/>
+      </a>
+      <a className="rt-project-card__guide" href={roundTraceDownload} download>
        <Download size={17} aria-hidden="true"/>
        {ua ? 'Завантажити ZIP' : 'Download ZIP'}
       </a>

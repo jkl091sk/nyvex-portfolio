@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import {Download} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import {notFound} from 'next/navigation';
 import {isLocale} from '@/lib/content';
-import {roundTraceDownload, roundTraceVersion} from '@/lib/roundtrace';
+import {roundTraceDownload, roundTraceStore, roundTraceVersion} from '@/lib/roundtrace';
 import {seoMetadata} from '@/lib/seo';
 
 type Props = {params: Promise<{locale:string}>};
@@ -21,11 +21,22 @@ export default async function RoundTracePage({params}:Props) {
     <header className="rt-hero">
       <div><p className="eyebrow">NYVEX · Chrome / Brave · Windows</p><h1>RoundTrace</h1>
       <p>{ua?'Переглядай матчі FACEIT за днями. Побач результат сесії у W-L та Elo або вибери карту, щоб перевірити свій вінрейт.':'See your FACEIT matches grouped by day. Check your session’s W-L record and Elo change, or pick a map to see your win rate.'}</p>
-      <a className="button button--light" download href={roundTraceDownload}><Download size={18} aria-hidden="true"/>{ua?'Завантажити ZIP':'Download ZIP'} · {roundTraceVersion}</a>
+      <a className="button button--light" href={roundTraceStore}>
+        {ua ? 'Додати в Chrome' : 'Add to Chrome'}
+        <ArrowUpRight size={18} aria-hidden="true"/>
+      </a>
       </div><img className="rt-mark" src="/roundtrace/logo.svg" width="160" height="160" alt=""/>
     </header>
     <section id="install">
       <h2>{ua ? 'Як встановити RoundTrace' : 'Install RoundTrace'}</h2>
+      <p>
+        {ua ? 'Відкрий ' : 'Open '}
+        <a className="rt-inline-link" href={roundTraceStore}>Chrome Web Store</a>
+        {ua ? ' і натисни «Додати в Chrome». Потім відкрий або онови FACEIT.' : ' and select Add to Chrome. Then open or reload FACEIT.'}
+      </p>
+      <h3 className="rt-install-subheading">
+        {ua ? 'Ручне встановлення з ZIP' : 'Manual installation from ZIP'} · {roundTraceVersion}
+      </h3>
       <ol>
         <li>
           <a className="rt-inline-link" href={roundTraceDownload} download>
@@ -62,8 +73,9 @@ export default async function RoundTracePage({params}:Props) {
 
     <section>
       <h2>{ua ? 'Як оновити RoundTrace' : 'Update RoundTrace'}</h2>
+      <p>{ua ? 'Chrome автоматично оновлює версію з Chrome Web Store.' : 'Chrome automatically updates the Chrome Web Store version.'}</p>
       <ol>
-        <li>{ua ? 'Завантаж новий ZIP і розпакуй його в ту саму папку RoundTrace, замінивши старі файли.' : 'Download the new ZIP and extract it into the existing RoundTrace folder, replacing the old files.'}</li>
+        <li>{ua ? 'Якщо ти встановив RoundTrace з ZIP, завантаж новий архів і розпакуй його в ту саму папку RoundTrace, замінивши старі файли.' : 'If you installed RoundTrace from a ZIP, download the new archive and extract it into the existing RoundTrace folder, replacing the old files.'}</li>
         <li>{ua ? 'На сторінці розширень Chrome або Brave знайди RoundTrace й натисни кнопку перезавантаження.' : 'On the Chrome or Brave extensions page, find RoundTrace and select its reload button.'}</li>
         <li>{ua ? 'Онови відкриту вкладку FACEIT.' : 'Refresh your open FACEIT tab.'}</li>
       </ol>

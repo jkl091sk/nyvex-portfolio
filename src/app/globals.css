@@ -274,6 +274,7 @@ body > .header{position:sticky;top:0;z-index:150}
 .rt-hero .button{margin-top:1.5rem}.rt-mark{width:clamp(64px,14vw,160px);height:auto}
 .rt-release section{max-width:52rem;margin-top:3rem}.rt-release h2{font-size:clamp(1.45rem,3vw,2.15rem);margin-bottom:1rem}
 .rt-release p,.rt-release li{max-width:65ch;line-height:1.65}.rt-release section p+p{margin-top:.75rem}
+.rt-install-subheading{margin:1.25rem 0 .5rem;font-weight:700}
 .rt-release ol{list-style:decimal;padding-inline-start:1.6rem}.rt-release li{padding:.45rem 0 .45rem .25rem}
 .rt-release li::marker,.rt-release code,.rt-inline-link{color:#f3c590}.rt-inline-link{text-decoration:underline;text-underline-offset:3px}.rt-release section .text-link{margin-top:1rem}
 .rt-project-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:24px;border:1px solid #655044;border-radius:18px;background:#17141b;transition:border-color .25s,background-color .25s}
