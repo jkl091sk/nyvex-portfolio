@@ -29,11 +29,23 @@ export default async function RoundTracePage({params}:Props) {
     </header>
     <section id="install">
       <h2>{ua ? 'Як встановити RoundTrace' : 'Install RoundTrace'}</h2>
-      <p>
-        {ua ? 'Відкрий ' : 'Open '}
-        <a className="rt-inline-link" href={roundTraceStore}>Chrome Web Store</a>
-        {ua ? ' і натисни «Додати в Chrome». Потім відкрий або онови FACEIT.' : ' and select Add to Chrome. Then open or reload FACEIT.'}
-      </p>
+      <h3 className="rt-install-subheading">
+        {ua ? 'Встановлення з Chrome Web Store' : 'Install from the Chrome Web Store'}
+      </h3>
+      <ol>
+        <li>
+          {ua ? 'У Chrome на комп’ютері відкрий сторінку ' : 'In Chrome on your computer, open '}
+          <a className="rt-inline-link" href={roundTraceStore}>RoundTrace by NYVEX</a>
+          {ua ? ' у Chrome Web Store.' : ' in the Chrome Web Store.'}
+        </li>
+        <li>
+          {ua ? 'Натисни «Додати в Chrome», переглянь запит на доступ і підтвердь встановлення кнопкою «Додати розширення».' : 'Select Add to Chrome, review the access prompt, then select Add extension.'}
+        </li>
+        <li>
+          {ua ? 'Відкрий FACEIT або онови вже відкриту вкладку. Натисни кнопку R у правому нижньому куті сторінки, щоб відкрити RoundTrace.' : 'Open FACEIT or refresh the tab if it’s already open. Select the R button in the lower-right corner of the page to open RoundTrace.'}
+        </li>
+      </ol>
+      <p>{ua ? 'Переходиш із ZIP-версії? Вимкни розпаковану копію в chrome://extensions перед тим, як встановити версію з магазину.' : 'Switching from the ZIP? Disable the unpacked copy in chrome://extensions before installing the store version.'}</p>
       <h3 className="rt-install-subheading">
         {ua ? 'Ручне встановлення з ZIP' : 'Manual installation from ZIP'} · {roundTraceVersion}
       </h3>
@@ -52,8 +64,10 @@ export default async function RoundTracePage({params}:Props) {
           {ua ? '. Увімкни режим розробника (Developer mode).' : '. Turn on Developer mode.'}
         </li>
         <li>{ua ? 'Натисни «Завантажити розпаковане розширення» (Load unpacked) і вибери розпаковану папку, у якій лежить manifest.json.' : 'Choose Load unpacked and select the extracted folder containing manifest.json.'}</li>
-        <li>{ua ? 'Відкрий або онови FACEIT. Натисни пісочну кнопку R у правому нижньому куті, щоб відкрити RoundTrace.' : 'Open or reload FACEIT. Select the sand-colored R in the bottom-right corner to open RoundTrace.'}</li>
+        <li>{ua ? 'Відкрий або онови FACEIT. Натисни пісочну кнопку R у правому нижньому куті, щоб відкрити RoundTrace.' : 'Open or reload FACEIT, then select R in the lower-right corner of the page.'}</li>
       </ol>
+      <h3 className="rt-install-subheading">{ua ? 'Якщо кнопка R не з’явилася' : 'If the R button is missing'}</h3>
+      <p>{ua ? 'На сторінці розширень перевір, чи ввімкнено RoundTrace і чи має він доступ до faceit.com. Потім онови вкладку FACEIT.' : 'On your browser’s extensions page, check that RoundTrace is enabled and has access to faceit.com. Then refresh the FACEIT tab.'}</p>
     </section>
 
     <section>
@@ -74,8 +88,9 @@ export default async function RoundTracePage({params}:Props) {
     <section>
       <h2>{ua ? 'Як оновити RoundTrace' : 'Update RoundTrace'}</h2>
       <p>{ua ? 'Chrome автоматично оновлює версію з Chrome Web Store.' : 'Chrome automatically updates the Chrome Web Store version.'}</p>
+      <h3 className="rt-install-subheading">{ua ? 'Оновлення ZIP-версії' : 'Update the ZIP version'}</h3>
       <ol>
-        <li>{ua ? 'Якщо ти встановив RoundTrace з ZIP, завантаж новий архів і розпакуй його в ту саму папку RoundTrace, замінивши старі файли.' : 'If you installed RoundTrace from a ZIP, download the new archive and extract it into the existing RoundTrace folder, replacing the old files.'}</li>
+        <li>{ua ? 'Завантаж новий архів і розпакуй його в ту саму папку RoundTrace, замінивши старі файли.' : 'Download the new archive and extract it into the existing RoundTrace folder, replacing the old files.'}</li>
         <li>{ua ? 'На сторінці розширень Chrome або Brave знайди RoundTrace й натисни кнопку перезавантаження.' : 'On the Chrome or Brave extensions page, find RoundTrace and select its reload button.'}</li>
         <li>{ua ? 'Онови відкриту вкладку FACEIT.' : 'Refresh your open FACEIT tab.'}</li>
       </ol>
