@@ -7,6 +7,7 @@ import ProjectVisual from '@/components/project-visual';
 import SectionCta from '@/components/section-cta';
 import ContactForm from '@/components/contact-form';
 import TechnologyExplorer from '@/components/technology-explorer';
+import {launcherRepository, launcherSite} from '@/lib/launcher';
 import {roundTraceDownload, roundTraceStore} from '@/lib/roundtrace';
 import {copy,PROJECTS,EMAIL,UPWORK,type Locale} from '@/lib/content';
 
@@ -52,9 +53,13 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
      <p className="eyebrow">Windows · Tauri · Rust</p>
      <h3 id="launcher-card-title">NYVEX Launcher</h3>
      <p className="rt-project-card__description">{ua?'Бібліотека ігор Steam та Epic Games зі швидким запуском і календарем ігрових сеансів.':'A Steam and Epic Games library with quick launch and a calendar for play sessions.'}</p>
-     <Link className="button button--light" href={`/${locale}/projects/nyvex-launcher/`}>
-      {ua?'Про лаунчер':'About the launcher'}<ArrowUpRight size={17} aria-hidden="true"/>
-     </Link>
+     <div className="rt-project-card__actions">
+      <Link className="button button--light" href={`/${locale}/projects/nyvex-launcher/`}>
+       {ua?'Про лаунчер':'About the launcher'}<ArrowUpRight size={17} aria-hidden="true"/>
+      </Link>
+      <a className="rt-project-card__guide" href={launcherRepository}>GitHub<ArrowUpRight size={17} aria-hidden="true"/></a>
+      <a className="rt-project-card__guide" href={launcherSite}>{ua?'Сайт лаунчера':'Launcher website'}<ArrowUpRight size={17} aria-hidden="true"/></a>
+     </div>
     </div>
    </article>
    <article className="rt-project-card" aria-labelledby="roundtrace-card-title">
