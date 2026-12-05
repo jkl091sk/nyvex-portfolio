@@ -22,7 +22,7 @@ export default async function LauncherPage({params}:Props) {
   <Link className="back-link" href={`/${locale}/projects/`}>← {ua?'Усі проєкти':'All projects'}</Link>
   <header className="rt-hero">
    <div>
-    <p className="eyebrow">Windows x64 · 1.3.0</p>
+    <p className="eyebrow">Windows x64 · 1.4.0</p>
     <h1>NYVEX Launcher</h1>
     <p>{ua?'Єдина бібліотека для ігор Steam, Epic Games та ігор, доданих вручну. Запускай їх з одного місця і переглядай статистику гри.':'A single Windows library for Steam, Epic Games, and games added manually. Launch them in one place and see when and how long you played.'}</p>
     <div className="detail-actions">
@@ -41,6 +41,7 @@ export default async function LauncherPage({params}:Props) {
   <section>
    <h2>{ua?'Що вміє лаунчер':'What it does'}</h2>
    <ul>
+    <li>{ua?'Закріплюй ігри на головній сторінці та зберігай особисті нотатки до кожної гри.':'Pin games to the home screen and keep personal notes in each game’s details.'}</li>
     <li>{ua?'Виявляє встановлені ігри Steam та Epic Games. Інші ігри можна додати через EXE або ярлик.':'Finds installed Steam and Epic Games titles. Add other games through an EXE or Windows shortcut.'}</li>
     <li>{ua?'Запускає останню або випадкову гру, підтримує обране, розумні колекції та пошук через Ctrl+K.':'Resume your last game or pick a random one. Use favorites, smart collections, and Ctrl+K quick launch.'}</li>
     <li>{ua?'Показує загальний час у Steam окремо від календаря сеансів NYVEX.':'Shows Steam lifetime hours separately from the NYVEX session calendar.'}</li>
