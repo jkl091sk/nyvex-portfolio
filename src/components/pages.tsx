@@ -44,8 +44,19 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
  return <main>
   <PageIntro eyebrow={t.projects.eyebrow} heading={t.projects.heading} text={t.projects.intro} number="01"/>
   <section className="container section projects-list">
-   <div className="list-meta"><span>{ua ? 'ВИБРАНІ РОБОТИ' : 'CURATED / SELECTED WORK'}</span><span>03 / 03</span></div>
+   <div className="list-meta"><span>{ua ? 'ВИБРАНІ РОБОТИ' : 'CURATED / SELECTED WORK'}</span><span>04 / 04</span></div>
    <div className="work-grid"><ProjectCard locale={locale} index={0}/><ProjectCard locale={locale} index={1}/></div>
+   <article className="rt-project-card" aria-labelledby="launcher-card-title">
+    <div className="rt-project-card__art"><img src="/launcher/logo.svg" width="112" height="112" alt=""/></div>
+    <div className="rt-project-card__content">
+     <p className="eyebrow">Windows · Tauri · Rust</p>
+     <h3 id="launcher-card-title">NYVEX Launcher</h3>
+     <p className="rt-project-card__description">{ua?'Бібліотека ігор Steam та Epic Games зі швидким запуском і календарем ігрових сеансів.':'A Steam and Epic Games library with quick launch and a calendar for play sessions.'}</p>
+     <Link className="button button--light" href={`/${locale}/projects/nyvex-launcher/`}>
+      {ua?'Про лаунчер':'About the launcher'}<ArrowUpRight size={17} aria-hidden="true"/>
+     </Link>
+    </div>
+   </article>
    <article className="rt-project-card" aria-labelledby="roundtrace-card-title">
     <div className="rt-project-card__art" aria-hidden="true">
      <img src="/roundtrace/logo.svg" width="112" height="112" alt=""/>

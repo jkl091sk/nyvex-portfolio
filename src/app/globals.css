@@ -295,3 +295,7 @@ body > .header{position:sticky;top:0;z-index:150}
  .rt-project-card__art img{width:88px;height:88px;padding:15px;border-radius:21px}
 }
 @media(max-width:550px){.rt-hero{flex-direction:column-reverse;align-items:start;gap:.5rem}}
+
+.launcher-preview { margin: 2rem 0; }
+.launcher-preview img { display: block; width: 100%; height: auto; border: 1px solid currentColor; border-radius: 12px; }
+.launcher-preview figcaption { margin-top: .6rem; font-size: .9rem; }
