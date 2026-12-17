@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {Download,ArrowRight,ArrowUpRight,Code2,Globe2,Mail,Check,MoveUpRight,Layers3,Paintbrush,Braces,Handshake,CheckCircle2,MoveRight,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Code2,Globe2,Mail,Check,MoveUpRight,Layers3,Paintbrush,Braces,Handshake,CheckCircle2,MoveRight,ShieldCheck} from 'lucide-react';
 import Reveal from '@/components/reveal';
 import HeroArt from '@/components/hero-art';
 import ProjectCard from '@/components/project-card';
@@ -7,8 +7,6 @@ import ProjectVisual from '@/components/project-visual';
 import SectionCta from '@/components/section-cta';
 import ContactForm from '@/components/contact-form';
 import TechnologyExplorer from '@/components/technology-explorer';
-import {launcherRepository, launcherSite} from '@/lib/launcher';
-import {roundTraceDownload, roundTraceStore} from '@/lib/roundtrace';
 import {copy,PROJECTS,EMAIL,UPWORK,type Locale} from '@/lib/content';
 
 const eyebrow = (number:string,title:string) => <div className="eyebrow"><span className="eyebrow__number">{number}</span><span>{title}</span><span className="eyebrow__line"/></div>;
@@ -38,58 +36,7 @@ export function Home({locale}:{locale:Locale}) {
  </main>;
 }
 
-export function ProjectsPage({ locale }: { locale: Locale }) {
- const t = copy(locale);
- const ua = locale === 'ua';
-
- return <main>
-  <PageIntro eyebrow={t.projects.eyebrow} heading={t.projects.heading} text={t.projects.intro} number="01"/>
-  <section className="container section projects-list">
-   <div className="list-meta"><span>{ua ? 'ВИБРАНІ РОБОТИ' : 'CURATED / SELECTED WORK'}</span><span>04 / 04</span></div>
-   <div className="work-grid"><ProjectCard locale={locale} index={0}/><ProjectCard locale={locale} index={1}/></div>
-   <article className="rt-project-card" aria-labelledby="launcher-card-title">
-    <div className="rt-project-card__art"><img src="/launcher/logo.svg" width="112" height="112" alt=""/></div>
-    <div className="rt-project-card__content">
-     <p className="eyebrow">Windows · Tauri · Rust</p>
-     <h3 id="launcher-card-title">NYVEX Launcher</h3>
-     <p className="rt-project-card__description">{ua?'Бібліотека ігор Steam та Epic Games зі швидким запуском і календарем ігрових сеансів.':'A Steam and Epic Games library with quick launch and a calendar for play sessions.'}</p>
-     <div className="rt-project-card__actions">
-      <Link className="button button--light" href={`/${locale}/projects/nyvex-launcher/`}>
-       {ua?'Про лаунчер':'About the launcher'}<ArrowUpRight size={17} aria-hidden="true"/>
-      </Link>
-      <a className="rt-project-card__guide" href={launcherRepository}>GitHub<ArrowUpRight size={17} aria-hidden="true"/></a>
-      <a className="rt-project-card__guide" href={launcherSite}>{ua?'Сайт лаунчера':'Launcher website'}<ArrowUpRight size={17} aria-hidden="true"/></a>
-     </div>
-    </div>
-   </article>
-   <article className="rt-project-card" aria-labelledby="roundtrace-card-title">
-    <div className="rt-project-card__art" aria-hidden="true">
-     <img src="/roundtrace/logo.svg" width="112" height="112" alt=""/>
-    </div>
-    <div className="rt-project-card__content">
-     <p className="eyebrow">{ua ? 'РОЗШИРЕННЯ ДЛЯ БРАУЗЕРА' : 'BROWSER EXTENSION'}</p>
-     <h3 id="roundtrace-card-title">RoundTrace</h3>
-     <p className="rt-project-card__description">{ua ? 'Історія матчів FACEIT за днями, зміни Elo та вінрейт за картами.' : 'FACEIT match history by day, Elo changes, and win rates by map.'}</p>
-     <div className="rt-project-card__actions">
-      <a className="button button--light" href={roundTraceStore}>
-       {ua ? 'Додати в Chrome' : 'Add to Chrome'}
-       <ArrowUpRight size={17} aria-hidden="true"/>
-      </a>
-      <a className="rt-project-card__guide" href={roundTraceDownload} download>
-       <Download size={17} aria-hidden="true"/>
-       {ua ? 'Завантажити ZIP' : 'Download ZIP'}
-      </a>
-      <Link className="rt-project-card__guide" href={`/${locale}/projects/roundtrace/#install`}>
-       {ua ? 'Як встановити' : 'Installation guide'}
-       <ArrowUpRight size={17} aria-hidden="true"/>
-      </Link>
-     </div>
-    </div>
-   </article>
-  </section>
-  <SectionCta locale={locale}/>
- </main>;
-}
+export function ProjectsPage({locale}:{locale:Locale}) {const t=copy(locale),ua=locale==='ua';return <main><PageIntro eyebrow={t.projects.eyebrow} heading={t.projects.heading} text={t.projects.intro} number="01"/><section className="container section projects-list"><div className="list-meta"><span>{ua?'ВИБРАНІ РОБОТИ':'CURATED / SELECTED WORK'}</span><span>02 / 02</span></div><div className="work-grid"><ProjectCard locale={locale} index={0}/><ProjectCard locale={locale} index={1}/></div></section><SectionCta locale={locale}/></main>}
 
 export function ProjectPage({locale,slug}:{locale:Locale;slug:string}){
  const t=copy(locale),p=PROJECTS.find(x=>x.slug===slug);if(!p)return null;
